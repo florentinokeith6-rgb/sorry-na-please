@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clickable Letter</title>
+    <link rel="stylesheet" href="sorry.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="envelope" onclick="openLetter()">
+
+        <div class="flap"></div>
+
+
+        <div class="paper">
+
+            <h2>My Apologies 🙇😭</h2>
+
+            <p>
+                Hello! Im really sorry for acting up, i just missed you so much to the point na if you're acting cold 
+                it makes me sad, i didnt mean to ruin your mood/day and stuff, if you read this ill make bawi tonight! again im really really sorry and i super duper miss you
+            </p>
+
+        </div>
+
+
+        <div class="emoji-pop">
+           ૮(˶╥︿╥)ა😔😐🥺
+        </div>
+
+
+    </div>
+
+
+    <p class="hint">
+        Click the envelope ✉️
+    </p>
+
+
+</div>
+
+
+
+<script>
+
+function openLetter() {
+
+    let envelope = document.querySelector(".envelope");
+    let emoji = document.querySelector(".emoji-pop");
+
+
+    envelope.classList.toggle("open");
+
+
+    if(envelope.classList.contains("open")) {
+
+        emoji.classList.add("show");
+
+
+        setTimeout(function(){
+
+            emoji.classList.remove("show");
+
+        }, 2000);
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

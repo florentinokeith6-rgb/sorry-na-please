@@ -1,0 +1,303 @@
+body {
+
+    height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ffe6ef;
+
+    font-family: "Segoe Script", "Brush Script MT", cursive;
+
+}
+
+
+
+.container {
+
+    text-align: center;
+
+}
+
+
+
+
+.envelope {
+
+    width: 420px;
+    height: 280px;
+
+    background: #ff8fab;
+
+    position: relative;
+
+    cursor: pointer;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 20px #999;
+
+    overflow: visible;
+
+}
+
+
+
+
+.flap {
+
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+
+    border-left: 210px solid transparent;
+    border-right: 210px solid transparent;
+
+
+    border-top: 140px solid #ff4d6d;
+
+
+    top: 0;
+    left: 0;
+
+
+    transition: .6s;
+
+
+    transform-origin: top;
+
+
+    z-index: 3;
+
+}
+
+
+
+
+
+.paper {
+
+    position: absolute;
+
+
+    background: white;
+
+
+    width: 380px;
+
+    min-height: 250px;
+
+
+    left: 20px;
+
+    top: 45px;
+
+
+
+    padding: 35px;
+
+
+    box-sizing: border-box;
+
+
+    border-radius: 12px;
+
+
+
+    opacity: 0;
+
+
+
+    transform: translateY(20px);
+
+
+
+    transition: .6s;
+
+
+
+    pointer-events: none;
+
+
+
+    z-index: 5;
+
+}
+
+
+
+
+.envelope.open .flap {
+
+    transform: rotateX(180deg);
+
+}
+
+
+
+.envelope.open .paper {
+
+    transform: translateY(-100px);
+
+    opacity: 1;
+
+}
+
+
+
+
+
+h2 {
+
+    color: #ff4d6d;
+
+    font-family: "Brush Script MT", cursive;
+
+    font-size: 32px;
+
+}
+
+
+
+
+.paper p {
+
+    color: #333;
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+}
+
+
+
+
+
+.hint {
+
+    margin-top: 60px;
+
+    color: #555;
+
+}
+
+
+
+
+
+
+/* emoji popup slower */
+
+.emoji-pop {
+
+
+    position: absolute;
+
+
+    top: -40px;
+
+    left: 50%;
+
+
+
+    transform: translateX(-50%) scale(0);
+
+
+
+    font-size: 38px;
+
+
+
+    opacity: 0;
+
+
+
+    transition: 1s ease;
+
+
+
+    pointer-events: none;
+
+
+
+    z-index: 20;
+
+}
+
+
+
+
+
+
+.emoji-pop.show {
+
+
+    opacity: 1;
+
+
+
+    transform: translateX(-50%) scale(1);
+
+
+
+    animation: emojiAround 2s ease-in-out;
+
+}
+
+
+
+
+
+
+@keyframes emojiAround {
+
+
+
+    0% {
+
+        transform: translateX(-50%) translateY(20px) scale(0);
+
+        opacity: 0;
+
+    }
+
+
+
+
+    30% {
+
+        transform: translateX(-50%) translateY(-20px) scale(1.2);
+
+        opacity: 1;
+
+    }
+
+
+
+
+    70% {
+
+        transform: translateX(-50%) translateY(-10px) scale(1);
+
+        opacity: 1;
+
+    }
+
+
+
+
+    100% {
+
+        transform: translateX(-50%) translateY(0) scale(0);
+
+        opacity: 0;
+
+    }
+
+
+}
